@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/checkout/layout,_N_T_/checkout/success/layout,_N_T_/checkout/success/page,_N_T_/checkout/success"
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/d3083ec60314fc9a216c4db3fbd031ec8612622b5f9cfd1b07ba4cb386ee2f28/$/checkout/success",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/checkout/success/page"
+    },
+    "isFallback": false
+  }
+}
