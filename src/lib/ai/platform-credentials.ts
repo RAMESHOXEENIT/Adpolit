@@ -11,32 +11,34 @@ export interface OpenAiApiKeyStatus {
   storageAvailable: boolean;
 }
 
+async function readStoredCredential() {
+  const admin = createAdminClient();
+  const { data, error } = await admin
+    .from("platform_ai_credentials")
+    .select("api_key_encrypted, updated_at")
+    .eq("provider", "openai")
+    .maybeSingle();
+
+  if (error?.code === "PGRST205") {
+    return { credential: null, storageAvailable: false };
+  }
+  if (error) {
+    throw new Error(`Unable to load OpenAI platform settings: ${error.message}`);
+  }
+
+  return {
+    credential: data
+      ? {
+          apiKeyEncrypted: data.api_key_encrypted as string,
+          updatedAt: data.updated_at as string,
+        }
+      : null,
+    storageAvailable: true,
+  };
+}
+
 const getStoredCredential = unstable_cache(
-  async () => {
-    const admin = createAdminClient();
-    const { data, error } = await admin
-      .from("platform_ai_credentials")
-      .select("api_key_encrypted, updated_at")
-      .eq("provider", "openai")
-      .maybeSingle();
-
-    if (error?.code === "PGRST205") {
-      return { credential: null, storageAvailable: false };
-    }
-    if (error) {
-      throw new Error(`Unable to load OpenAI platform settings: ${error.message}`);
-    }
-
-    return {
-      credential: data
-        ? {
-            apiKeyEncrypted: data.api_key_encrypted as string,
-            updatedAt: data.updated_at as string,
-          }
-        : null,
-      storageAvailable: true,
-    };
-  },
+  readStoredCredential,
   ["platform-openai-credential"],
   { revalidate: 300, tags: ["platform-ai-credentials"] }
 );
@@ -47,7 +49,7 @@ export async function getOpenAiApiKey(): Promise<string> {
 }
 
 export async function getOpenAiApiKeyStatus(): Promise<OpenAiApiKeyStatus> {
-  const { credential, storageAvailable } = await getStoredCredential();
+  const { credential, storageAvailable } = await readStoredCredential();
   if (credential) {
     decrypt(credential.apiKeyEncrypted);
     return {
