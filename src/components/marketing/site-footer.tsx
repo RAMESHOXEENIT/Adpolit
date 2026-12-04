@@ -25,7 +25,6 @@ const COLUMNS = [
     title: "Resources",
     links: [
       { href: "/#principles", label: "Core principles" },
-      { href: "/#roadmap", label: "Module roadmap" },
       { href: "/settings/ai", label: "AI preferences" },
       { href: "/settings/audit", label: "Audit logs" },
     ],
