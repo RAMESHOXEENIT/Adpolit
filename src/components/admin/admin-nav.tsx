@@ -16,7 +16,6 @@ import {
 
 const ADMIN_NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/ai", label: "AI settings", icon: Bot },
   { href: "/admin/users", label: "Users", icon: UsersRound },
   { href: "/admin/organizations", label: "Organizations", icon: Building2 },
@@ -24,6 +23,7 @@ const ADMIN_NAV = [
   { href: "/admin/payments", label: "Payments", icon: Receipt },
   { href: "/admin/logs", label: "Logs", icon: Activity },
   { href: "/admin/profile", label: "My profile", icon: UserRound },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
 ];
 
 export function AdminNav() {
