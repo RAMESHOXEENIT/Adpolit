@@ -22,12 +22,21 @@ function required(name: string, fallback?: string): string {
   return value;
 }
 
+const appUrl = process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000";
+
+function callbackUrl(names: string[], pathname: string): string {
+  const override = names
+    .map((name) => process.env[name]?.trim())
+    .find((value) => Boolean(value));
+  return override || new URL(pathname, appUrl).toString();
+}
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   isProd: process.env.NODE_ENV === "production",
 
   app: {
-    url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
+    url: appUrl,
   },
 
   supabase: {
@@ -42,19 +51,21 @@ export const env = {
 
   google: {
     loginCustomerId: process.env.GOOGLE_ADS_LOGIN_CUSTOMER_ID ?? "",
-    redirectUri:
-      process.env.GOOGLE_ADS_REDIRECT_URI ?? "http://localhost:3000/api/auth/google/callback",
+    redirectUri: callbackUrl(["GOOGLE_ADS_REDIRECT_URI"], "/api/auth/google/callback"),
   },
 
   meta: {
-    redirectUri:
-      process.env.META_REDIRECT_URI ?? "http://localhost:3000/api/auth/meta/callback",
+    redirectUri: callbackUrl(
+      ["META_ADS_REDIRECT_URI", "META_REDIRECT_URI"],
+      "/api/auth/meta/callback"
+    ),
   },
 
   microsoftAds: {
-    redirectUri:
-      process.env.MICROSOFT_ADS_REDIRECT_URI ??
-      "http://localhost:3000/api/auth/microsoft/callback",
+    redirectUri: callbackUrl(
+      ["MICROSOFT_ADS_REDIRECT_URI"],
+      "/api/auth/microsoft/callback"
+    ),
   },
 
   ai: {

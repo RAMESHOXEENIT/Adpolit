@@ -130,9 +130,12 @@ use `npx supabase db push` so Supabase tracks which migrations have already run.
 
 ### Advertising account connections
 
-Set the callback URL environment variables and register each callback URL in
-the corresponding provider app (replace the origin with the deployed HTTPS app
-URL). OAuth app credentials are supplied by each user on the Connections page:
+Set `NEXT_PUBLIC_APP_URL` to the deployed HTTPS app URL. Callback URLs are
+derived from it automatically; optional `GOOGLE_ADS_REDIRECT_URI`,
+`META_ADS_REDIRECT_URI` (or legacy `META_REDIRECT_URI`), and
+`MICROSOFT_ADS_REDIRECT_URI` values can override the derived URLs. Register
+each callback URL in the corresponding provider app. OAuth app credentials are
+supplied by each user on the Connections page:
 
 - Google Ads: `https://your-app.example.com/api/auth/google/callback`
 - Meta Ads: `https://your-app.example.com/api/auth/meta/callback`
@@ -145,8 +148,8 @@ Connections page and encrypted at rest. Apply migrations
 register the callback URL shown for the provider in their own app. Google Ads
 API access and developer-token approval, Meta app mode/review and permissions,
 and Microsoft Advertising developer-token approval are controlled by those
-providers and cannot be enabled by this app alone. Only callback URLs are
-configured in the app environment; restart the app after changing them.
+providers and cannot be enabled by this app alone. Redeploy after changing
+callback URL environment variables.
 
 ## Scripts
 
