@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthShell } from "@/components/auth-shell";
 import { createClient } from "@/lib/supabase/browser";
+import { getDashboardPath } from "@/lib/auth/roles";
 import { isPaidPlan } from "@/lib/billing/plan-utils";
 
 function LoginForm() {
@@ -43,19 +44,17 @@ function LoginForm() {
         !requestedPath.includes("\\")
           ? requestedPath
           : null;
-      const roles = data.user?.app_metadata?.roles;
-      const isSuperadmin =
-        data.user?.app_metadata?.platform_role === "superadmin" ||
-        (Array.isArray(roles) && roles.includes("superadmin"));
+      const dashboardPath = getDashboardPath(data.user);
+      const isSuperadmin = dashboardPath === "/admin";
       const nextPath = isSuperadmin
         ? safeRequestedPath?.startsWith("/admin")
           ? safeRequestedPath
-          : "/admin"
+          : dashboardPath
         : isPaidPlan(params.get("plan"))
           ? `/onboarding?plan=${params.get("plan")}`
         : safeRequestedPath && !safeRequestedPath.startsWith("/admin")
           ? safeRequestedPath
-          : "/dashboard";
+          : dashboardPath;
       router.replace(nextPath);
     } catch (loginError) {
       setError(

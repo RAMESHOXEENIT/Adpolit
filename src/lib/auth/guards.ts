@@ -1,7 +1,10 @@
 import { redirect } from "next/navigation";
 
 import type { OrgRole } from "@/types/database";
+import { isSuperadmin } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
+
+export { isSuperadmin } from "@/lib/auth/roles";
 
 /**
  * Module 03 / 04 / 33 — Auth guards & permissions.
@@ -110,25 +113,6 @@ export async function requirePermission(permission: Permission, organizationId?:
     redirect("/dashboard?error=forbidden");
   }
   return ctx;
-}
-
-/**
- * Module 33 (extended) — Platform superadmin.
- *
- * A superadmin sits ABOVE organization roles and can inspect everything for
- * registered users: accounts, organizations, connections, campaigns, KPIs,
- * recommendations and audit logs.
- *
- * The flag lives in auth.users.app_metadata.platform_role and can only be
- * written with the service-role key (Supabase dashboard or the guarded
- * /api/admin/users/[id] endpoint) — users can never grant it to themselves.
- */
-export function isSuperadmin(user: { app_metadata?: Record<string, unknown> } | null): boolean {
-  const meta = user?.app_metadata;
-  if (!meta) return false;
-  if (meta.platform_role === "superadmin") return true;
-  const roles = meta.roles;
-  return Array.isArray(roles) && roles.includes("superadmin");
 }
 
 /** Redirects non-superadmins to the dashboard. Use at the top of every /admin page. */

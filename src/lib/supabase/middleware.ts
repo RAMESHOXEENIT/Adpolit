@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { env } from "@/lib/config/env";
+import { isSuperadmin } from "@/lib/auth/roles";
 
 const PUBLIC_PATHS = ["/login", "/register", "/forgot-password", "/reset-password", "/auth"];
 
@@ -43,13 +44,16 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
     return NextResponse.redirect(url);
   }
 
+  if (user && pathname === "/dashboard" && isSuperadmin(user)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/admin";
+    return NextResponse.redirect(url);
+  }
+
   if (user && (pathname === "/login" || pathname === "/register")) {
     const url = request.nextUrl.clone();
     const requestedPlan = url.searchParams.get("plan");
-    const roles = user.app_metadata?.roles;
-    const superadmin =
-      user.app_metadata?.platform_role === "superadmin" ||
-      (Array.isArray(roles) && roles.includes("superadmin"));
+    const superadmin = isSuperadmin(user);
     url.pathname = superadmin
       ? "/admin"
       : requestedPlan === "pro" || requestedPlan === "agency"

@@ -2,17 +2,18 @@ import Link from "next/link";
 import { cache } from "react";
 
 import { Button } from "@/components/ui/button";
+import { getDashboardPath } from "@/lib/auth/roles";
 import { createClient } from "@/lib/supabase/server";
 
-const getSignedInState = cache(async () => {
+const getSignedInDashboardPath = cache(async () => {
   try {
     const supabase = await createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();
-    return Boolean(user);
+    return user ? getDashboardPath(user) : null;
   } catch {
-    return false;
+    return null;
   }
 });
 
@@ -28,7 +29,7 @@ const NAV = [
  * Server component — shows "Dashboard" when signed in, Log in / Get started otherwise.
  */
 export async function SiteHeader() {
-  const signedIn = await getSignedInState();
+  const dashboardPath = await getSignedInDashboardPath();
 
   return (
     <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -49,10 +50,10 @@ export async function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {signedIn ? (
+          {dashboardPath ? (
             <>
               <Button asChild variant="ghost">
-                <Link href="/dashboard">Dashboard</Link>
+                <Link href={dashboardPath}>Dashboard</Link>
               </Button>
               <Button asChild>
                 <Link href="/chat">Ask the AI</Link>
