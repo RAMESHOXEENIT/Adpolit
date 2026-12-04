@@ -1,23 +1,22 @@
 import { requireUser } from "@/lib/auth/guards";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ProfileSettingsForm } from "@/components/profile/profile-settings-form";
 import { SignOutButton } from "@/components/sign-out-button";
+import { readProfileFields } from "@/lib/profile";
 
-/** Module 34 — Settings → Account. */
 export default async function AccountSettingsPage() {
   const { user } = await requireUser();
+  const profile = readProfileFields(user.user_metadata);
 
   return (
-    <div className="max-w-xl">
+    <div className="max-w-3xl space-y-6">
+      <ProfileSettingsForm email={user.email ?? ""} {...profile} />
       <Card>
         <CardHeader>
-          <CardTitle>Account</CardTitle>
-          <CardDescription>Your Supabase auth account</CardDescription>
+          <CardTitle>Account security</CardTitle>
+          <CardDescription>Authentication details for this account</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">Email</span>
-            <span>{user.email}</span>
-          </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">User ID</span>
             <span className="font-mono text-xs">{user.id}</span>

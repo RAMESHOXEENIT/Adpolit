@@ -5,8 +5,10 @@ import { requireSuperadmin } from "@/lib/auth/guards";
 import { getUserDetail } from "@/lib/admin/service";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { UserActions } from "@/components/admin/user-actions";
+import { AdminUserProfileEditor } from "@/components/admin/user-profile-editor";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { readProfileFields } from "@/lib/profile";
 
 /**
  * Platform superadmin — full detail about one registered user:
@@ -18,6 +20,7 @@ export default async function AdminUserDetailPage({ params }: { params: Promise<
 
   const detail = await getUserDetail(id);
   if (!detail) notFound();
+  const profile = readProfileFields(detail.user_metadata);
 
   const admin = createAdminClient();
   const orgIds = detail.memberships.map((m) => m.organization_id);
@@ -114,12 +117,31 @@ export default async function AdminUserDetailPage({ params }: { params: Promise<
           </div>
           <UserActions
             userId={detail.id}
+            targetEmail={detail.email}
             isSuperadmin={detail.superadmin}
             banned={detail.banned}
             isSelf={detail.id === viewer.id}
           />
         </CardContent>
       </Card>
+
+      {detail.id === viewer.id ? (
+        <Card>
+          <CardContent className="pt-6 text-sm text-muted-foreground">
+            Manage your own email, password, and profile details from{" "}
+            <Link href="/admin/profile" className="font-medium text-foreground underline">
+              My profile
+            </Link>
+            .
+          </CardContent>
+        </Card>
+      ) : (
+        <AdminUserProfileEditor
+          userId={detail.id}
+          email={detail.email}
+          {...profile}
+        />
+      )}
 
       <Card className="admin-detail-card">
         <CardHeader>

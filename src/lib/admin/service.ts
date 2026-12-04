@@ -46,6 +46,7 @@ export interface AdminUserSummary {
 export interface AdminUserDetail extends AdminUserSummary {
   phone: string | null;
   app_metadata: Record<string, unknown>;
+  user_metadata: Record<string, unknown>;
   memberships: Array<{
     organization_id: string;
     role: string;
@@ -379,6 +380,8 @@ export async function listAllUsers(opts: {
 
   const res = await admin.auth.admin.listUsers({ page: opts.page, perPage });
   const data = res.data as { users: Array<Record<string, unknown>>; total?: number } | null;
+  const authTotal = data?.total;
+  const authPageUsers = data?.users ?? [];
   let users = ((data?.users ?? []) as Parameters<typeof toSummary>[0][]).map((u) => toSummary(u));
   const plans = await getPlansForUserIds(admin, users.map((u) => u.id));
   users = users.map((u) => ({ ...u, plan: plans.get(u.id) ?? "free" }));
@@ -394,9 +397,20 @@ export async function listAllUsers(opts: {
     users = users.filter((u) => u.email.toLowerCase().includes(needle));
   }
 
+  const total =
+    authTotal === undefined
+      ? Math.max(
+          0,
+          authPageUsers.length -
+            (opts.excludeUserId && authPageUsers.some((user) => user.id === opts.excludeUserId)
+              ? 1
+              : 0)
+        )
+      : Math.max(0, authTotal - (opts.excludeUserId ? 1 : 0));
+
   return {
     users,
-    total: data?.total ?? users.length,
+    total,
     page: opts.page,
     perPage,
   };
@@ -419,6 +433,7 @@ export async function getUserDetail(userId: string): Promise<AdminUserDetail | n
     ...toSummary(u, plan),
     phone: u.phone ?? null,
     app_metadata: (u.app_metadata ?? {}) as Record<string, unknown>,
+    user_metadata: (u.user_metadata ?? {}) as Record<string, unknown>,
     memberships: ((memberships ?? []) as any[]).map((m) => ({
       organization_id: m.organization_id,
       role: m.role,

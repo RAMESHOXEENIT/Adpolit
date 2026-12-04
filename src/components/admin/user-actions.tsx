@@ -11,11 +11,13 @@ import { Button } from "@/components/ui/button";
  */
 export function UserActions({
   userId,
+  targetEmail,
   isSuperadmin,
   banned,
   isSelf,
 }: {
   userId: string;
+  targetEmail: string;
   isSuperadmin: boolean;
   banned: boolean;
   isSelf: boolean;
@@ -25,7 +27,11 @@ export function UserActions({
   const [error, setError] = useState<string | null>(null);
 
   async function act(action: string) {
-    if (!confirm(`Confirm: ${action} for this user?`)) return;
+    const confirmation =
+      action === "send_reset"
+        ? `Send a password reset email to ${targetEmail}?`
+        : `Confirm: ${action.replace(/_/g, " ")} for this user?`;
+    if (!confirm(confirmation)) return;
     setBusy(action);
     setError(null);
     try {
@@ -76,7 +82,7 @@ export function UserActions({
         disabled={busy !== null}
         onClick={() => act("send_reset")}
       >
-        {busy === "send_reset" ? "Sending…" : "Send password reset"}
+        {busy === "send_reset" ? "Sending…" : "Send password reset email"}
       </Button>
 
       {error && <span className="text-sm text-destructive">{error}</span>}

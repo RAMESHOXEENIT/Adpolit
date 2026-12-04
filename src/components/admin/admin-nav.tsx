@@ -8,6 +8,7 @@ import {
   CreditCard,
   LayoutDashboard,
   Receipt,
+  UserRound,
   UsersRound,
 } from "lucide-react";
 
@@ -18,6 +19,7 @@ const ADMIN_NAV = [
   { href: "/admin/billing", label: "Plans & pricing", icon: CreditCard },
   { href: "/admin/payments", label: "Payments", icon: Receipt },
   { href: "/admin/logs", label: "Logs", icon: Activity },
+  { href: "/admin/profile", label: "My profile", icon: UserRound },
 ];
 
 export function AdminNav() {
