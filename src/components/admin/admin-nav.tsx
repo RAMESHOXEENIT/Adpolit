@@ -9,12 +9,14 @@ import {
   CreditCard,
   LayoutDashboard,
   Receipt,
+  Settings,
   UserRound,
   UsersRound,
 } from "lucide-react";
 
 const ADMIN_NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/settings", label: "Settings", icon: Settings },
   { href: "/admin/ai", label: "AI settings", icon: Bot },
   { href: "/admin/users", label: "Users", icon: UsersRound },
   { href: "/admin/organizations", label: "Organizations", icon: Building2 },

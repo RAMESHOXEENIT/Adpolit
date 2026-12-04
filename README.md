@@ -157,6 +157,15 @@ configured in the app environment; restart the app after changing them.
 | `npm run start`     | Start production server              |
 | `npm run typecheck` | TypeScript check (no emit)           |
 
+### Deployment environment settings
+
+Platform administrators can review required and optional environment-variable status at
+**Platform admin → Settings**. This page displays variable names and whether a value is present,
+never the values themselves. Set secrets and deployment variables in Vercel under
+**Project Settings → Environment Variables**, then redeploy. `NEXT_PUBLIC_*` values are included
+in the build and require a new deployment after changes. Some credentials can instead be managed
+through **Platform admin → AI settings** and **Plans & pricing**.
+
 ## Repository layout
 
 ```

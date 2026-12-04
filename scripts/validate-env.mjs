@@ -9,32 +9,14 @@
  * Exits with code 0 if all checks pass, code 1 if any check fails.
  */
 
-const REQUIRED_VARS = [
-  "NEXT_PUBLIC_SUPABASE_URL",
-  "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-  "SUPABASE_SERVICE_ROLE_KEY",
-  "CREDENTIALS_ENCRYPTION_KEY",
-  "NEXT_PUBLIC_APP_URL",
-];
+import { readFileSync } from "node:fs";
 
-const OPTIONAL_VARS = [
-  "AI_API_KEY",
-  "STRIPE_PRICE_ID_PRO",
-  "STRIPE_PRICE_ID_AGENCY",
-  "STRIPE_CONNECT_CLIENT_ID",
-  "STRIPE_CONNECT_CLIENT_SECRET",
-  "RESEND_API_KEY",
-  "SENDGRID_API_KEY",
-  "EMAIL_API_URL",
-  "EMAIL_API_KEY",
-  "EMAIL_FROM",
-  "GOOGLE_CLIENT_ID",
-  "GOOGLE_CLIENT_SECRET",
-  "META_APP_ID",
-  "META_APP_SECRET",
-  "MICROSOFT_ADS_CLIENT_ID",
-  "MICROSOFT_ADS_CLIENT_SECRET",
-];
+const { required: REQUIRED_VARS, optional: OPTIONAL_VARS } = JSON.parse(
+  readFileSync(
+    new URL("../src/lib/config/environment-variables.json", import.meta.url),
+    "utf8"
+  )
+);
 
 let failed = 0;
 
