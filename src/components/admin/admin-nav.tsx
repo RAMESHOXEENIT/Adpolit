@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Activity,
+  Bot,
   Building2,
   CreditCard,
   LayoutDashboard,
@@ -14,6 +15,7 @@ import {
 
 const ADMIN_NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/ai", label: "AI settings", icon: Bot },
   { href: "/admin/users", label: "Users", icon: UsersRound },
   { href: "/admin/organizations", label: "Organizations", icon: Building2 },
   { href: "/admin/billing", label: "Plans & pricing", icon: CreditCard },

@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { requirePermission } from "@/lib/auth/guards";
 import { env } from "@/lib/config/env";
+import { getOpenAiApiKeyStatus } from "@/lib/ai/platform-credentials";
 import { hasStripeSettings } from "@/lib/billing/stripe";
 
 type ReadinessCheck = {
@@ -27,6 +28,9 @@ function isPublicHttpsUrl(value: string): boolean {
 
 export default async function ProductionReadinessPage() {
   await requirePermission("settings:manage");
+  const openAiKeyStatus = await getOpenAiApiKeyStatus();
+  const aiProviderConfigured =
+    env.ai.provider === "anthropic" ? Boolean(env.ai.apiKey) : openAiKeyStatus.configured;
 
   const requiredChecks: ReadinessCheck[] = [
     {
@@ -46,8 +50,11 @@ export default async function ProductionReadinessPage() {
     },
     {
       label: "AI provider API key",
-      configured: Boolean(env.ai.apiKey),
-      detail: "Configure AI_API_KEY for the selected AI provider.",
+      configured: aiProviderConfigured,
+      detail:
+        env.ai.provider === "anthropic"
+          ? "Configure AI_API_KEY for the selected Anthropic provider."
+          : "Add the OpenAI key in Platform admin → AI settings or configure AI_API_KEY.",
     },
   ];
 

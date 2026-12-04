@@ -1,4 +1,5 @@
 import { env } from "@/lib/config/env";
+import { getOpenAiApiKey } from "@/lib/ai/platform-credentials";
 import { AI_TOOLS, executeAiTool, type ToolContext } from "@/lib/ai/tools";
 import { writeAuditLog } from "@/lib/audit/logger";
 
@@ -130,10 +131,15 @@ export async function runChatTurn(opts: {
 async function callModel(messages: OpenAIMessage[]): Promise<ModelResponse> {
   if (env.ai.provider === "anthropic") return callAnthropic(messages);
 
+  const apiKey = await getOpenAiApiKey();
+  if (!apiKey) {
+    throw new Error("OpenAI API key is not configured. Add it in Platform admin → AI settings or set AI_API_KEY.");
+  }
+
   const res = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
-      Authorization: `Bearer ${env.ai.apiKey}`,
+      Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
     },
     body: JSON.stringify({

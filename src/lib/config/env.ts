@@ -59,6 +59,7 @@ export const env = {
 
   ai: {
     provider: process.env.AI_PROVIDER ?? "openai",
+    // Platform admin's encrypted OpenAI key takes precedence when configured.
     apiKey: process.env.AI_API_KEY?.trim() ?? "",
     model: process.env.AI_MODEL ?? "gpt-4o",
     maxTokens: Number(process.env.AI_MAX_TOKENS ?? 2000),
