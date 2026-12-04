@@ -15,7 +15,7 @@ export default async function PlatformAdminLayout({
 
   return (
     <div className="admin-shell min-h-screen md:flex">
-      <aside className="admin-sidebar flex w-full shrink-0 flex-col border-b border-border/70 bg-card/85 px-4 py-5 backdrop-blur-xl md:sticky md:top-0 md:h-screen md:w-64 md:border-b-0 md:border-r md:px-5 md:py-6">
+      <aside className="admin-sidebar flex w-full shrink-0 flex-col border-b border-border/70 bg-card/85 px-4 py-5 backdrop-blur-xl md:sticky md:top-0 md:h-screen md:w-64 md:overflow-y-auto md:border-b-0 md:border-r md:px-5 md:py-6">
         <Link href="/admin" className="flex items-center gap-3 px-2 text-lg font-bold tracking-tight">
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-gradient text-white shadow-lg shadow-primary/25">
             <Sparkles className="h-4 w-4" />
