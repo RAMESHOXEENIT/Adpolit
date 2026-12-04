@@ -2,6 +2,10 @@ import Stripe from "stripe";
 
 import { getSavedPaymentGateway } from "@/lib/billing/gateways";
 import { env } from "@/lib/config/env";
+import type { PaidPlanId } from "@/lib/billing/plan-utils";
+
+export { isPaidPlan } from "@/lib/billing/plan-utils";
+export type { PaidPlanId } from "@/lib/billing/plan-utils";
 
 /**
  * Module 35 — Billing (Stripe)
@@ -148,10 +152,6 @@ export const PLAN_CATALOG = {
 } as const;
 
 export type PlanId = keyof typeof PLAN_CATALOG;
-export type PaidPlanId = Exclude<PlanId, "free">;
-export function isPaidPlan(value: string | null): value is PaidPlanId {
-  return value === "pro" || value === "agency";
-}
 export const PLAN_LIMITS = {
   free: PLAN_CATALOG.free.limits,
   pro: PLAN_CATALOG.pro.limits,

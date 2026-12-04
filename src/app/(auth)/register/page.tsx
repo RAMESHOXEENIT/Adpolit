@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthShell } from "@/components/auth-shell";
 import { createClient } from "@/lib/supabase/browser";
-import { isPaidPlan } from "@/lib/billing/stripe";
+import { isPaidPlan } from "@/lib/billing/plan-utils";
 
 function RegisterForm() {
   const router = useRouter();
